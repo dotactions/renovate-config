@@ -1,0 +1,19 @@
+name: Lint Workflows
+
+on:
+  pull_request:
+    paths: &paths
+      - ".github/workflows/**"
+      - "**/action.yml"
+      - "**/action.yaml"
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    uses: dotactions/tooling/.github/workflows/actionlint.yml@4bf2b44742b26497bfabceeb00082d12f34df119 # v1.2.2
