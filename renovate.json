@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "This repo's own updates, not a preset; the extra manager bumps RENOVATE_VERSION in the workflow",
+  "extends": ["github>dotactions/renovate-config", "customManagers:githubActionsVersions"]
+}
