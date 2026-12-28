@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Everything. Rules only apply to files a repo actually has, so this fits every project",
+  "extends": ["/base", "/go", "/npm", "/flutter", "/docker", "/cmake", "/actions"]
+}

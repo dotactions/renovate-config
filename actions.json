@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "GitHub Actions: third-party on the shared schedule, our own as soon as they are released",
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "actions"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "actions minor and patch"
+    },
+    {
+      "description": "Must stay last: later rules win. Our own releases need no cooldown",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["dotactions/**"],
+      "groupName": "dotactions",
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null
+    }
+  ]
+}

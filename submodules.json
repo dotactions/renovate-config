@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in, not part of default: git submodules that follow release tags, such as .tooling",
+  "git-submodules": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Only full release tags; skips the floating v1 / v0.x tags",
+      "matchManagers": ["git-submodules"],
+      "versioning": "semver",
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "tooling",
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Flutter: pub packages, plus the Android Gradle build",
+  "packageRules": [
+    {
+      "description": "Without this, updates that already fit a ^ range get no PR and pubspec.lock goes stale",
+      "matchManagers": ["pub"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "matchManagers": ["pub"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dart minor and patch"
+    },
+    {
+      "description": "The riverpod packages must move together, majors included",
+      "matchManagers": ["pub"],
+      "matchPackageNames": ["*riverpod*"],
+      "groupName": "riverpod",
+      "separateMajorMinor": false
+    },
+    {
+      "description": "The Android Gradle plugin, Kotlin and the wrapper must stay compatible, majors included",
+      "matchManagers": ["gradle", "gradle-wrapper"],
+      "groupName": "android build",
+      "separateMajorMinor": false
+    },
+    {
+      "description": "Versioned by the Flutter SDK, not by Maven",
+      "matchManagers": ["gradle"],
+      "matchPackageNames": ["dev.flutter.*"],
+      "enabled": false
+    }
+  ]
+}

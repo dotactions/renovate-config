@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "npm, pnpm and bun: minor and patch in one PR, Svelte and TypeScript majors held back",
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm minor and patch"
+    },
+    {
+      "description": "These majors are migrations, done by hand",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "@sveltejs/**",
+        "svelte*",
+        "prettier-plugin-svelte",
+        "eslint-plugin-svelte",
+        "@lucide/svelte",
+        "typescript"
+      ],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
