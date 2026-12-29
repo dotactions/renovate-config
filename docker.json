@@ -13,7 +13,7 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres"],
       "matchUpdateTypes": ["major"],
-      "enabled": false
+      "dependencyDashboardApproval": true
     },
     {
       "description": "GHCR, GCR and Quay publish no release dates; without this their updates wait forever",

@@ -34,9 +34,9 @@ Remove the `updates` entries from `.github/dependabot.yml` in the same change, o
 | `default` | Everything below except `submodules` |
 | `base` | Mondays 00:00-06:00 Brussels time, 7-day cooldown, `chore(deps)` commits |
 | `go` | Minor and patch grouped, majors separate, `go mod tidy` and import path rewrites |
-| `npm` | Minor and patch grouped, Svelte and TypeScript majors disabled |
+| `npm` | Minor and patch grouped, Svelte and TypeScript majors wait for approval in the Dependency Dashboard |
 | `flutter` | Pub minor and patch grouped, riverpod together, Android Gradle build together |
-| `docker` | Dockerfile and Compose minor, patch and digest updates grouped, Postgres majors disabled |
+| `docker` | Dockerfile and Compose minor, patch and digest updates grouped, Postgres majors wait for approval in the Dependency Dashboard |
 | `cmake` | `FetchContent` dependencies hosted on GitHub |
 | `actions` | Third-party actions grouped weekly; `dotactions/*` at any time without cooldown |
 | `submodules` | Opt-in: submodules that follow release tags |
