@@ -1,12 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Dockerfiles and Compose files: minor, patch and digest updates in one PR",
+  "description": "Dockerfiles and Compose files: minor, patch and digest updates in one PR, Postgres majors held back",
   "packageRules": [
     {
       "matchManagers": ["dockerfile", "docker-compose"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "docker images",
       "semanticCommitScope": "docker"
+    },
+    {
+      "description": "A new Postgres major can't start on the old data directory; it needs a dump and restore or pg_upgrade. By datasource, so CI service containers stay on the same major",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     },
     {
       "description": "GHCR, GCR and Quay publish no release dates; without this their updates wait forever",

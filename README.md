@@ -36,7 +36,7 @@ Remove the `updates` entries from `.github/dependabot.yml` in the same change, o
 | `go` | Minor and patch grouped, majors separate, `go mod tidy` and import path rewrites |
 | `npm` | Minor and patch grouped, Svelte and TypeScript majors disabled |
 | `flutter` | Pub minor and patch grouped, riverpod together, Android Gradle build together |
-| `docker` | Dockerfile and Compose minor, patch and digest updates grouped |
+| `docker` | Dockerfile and Compose minor, patch and digest updates grouped, Postgres majors disabled |
 | `cmake` | `FetchContent` dependencies hosted on GitHub |
 | `actions` | Third-party actions grouped weekly; `dotactions/*` at any time without cooldown |
 | `submodules` | Opt-in: submodules that follow release tags |
